@@ -1,0 +1,44 @@
+name: UI tests
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Pull Selenoid Chrome
+        run: docker pull selenoid/chrome:128.0
+
+      - name: Run tests in Chrome via Selenoid
+        run: docker compose up --build --abort-on-container-exit --exit-code-from tests
+
+      - name: Install Allure CLI
+        if: always()
+        run: |
+          curl -fsSL https://github.com/allure-framework/allure2/releases/download/2.46.2/allure-2.46.2.tgz -o allure.tgz
+          tar -xzf allure.tgz
+          echo "$PWD/allure-2.46.2/bin" >> "$GITHUB_PATH"
+
+      - name: Generate Allure report
+        if: always()
+        run: allure generate allure-results -o allure-report --clean
+
+      - name: Upload Allure report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: allure-report
+          path: allure-report
+          retention-days: 14
+
+      - name: Stop containers
+        if: always()
+        run: docker compose down -v
