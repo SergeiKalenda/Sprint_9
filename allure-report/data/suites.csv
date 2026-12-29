@@ -1,0 +1,4 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","1173","Успешная авторизация и отображение кнопки «Выход»","tests","2026-12-28","passed","2026-12-28","TestSignin","test_signin","",""
+"","3127","Создание рецепта с ингредиентом из списка и загрузкой фото","tests","2026-12-28","passed","2026-12-28","TestRecipe","test_recipe","",""
+"","1377","Регистрация нового пользователя и переход на форму входа","tests","2026-12-28","passed","2026-12-28","TestSignup","test_signup","",""

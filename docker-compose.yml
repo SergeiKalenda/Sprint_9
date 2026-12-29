@@ -1,0 +1,29 @@
+services:
+  selenoid:
+    image: aerokube/selenoid:latest-release
+    environment:
+      DOCKER_API_VERSION: "1.40"
+    ports:
+      - "4444:4444"
+    volumes:
+      - ./selenoid:/etc/selenoid:ro
+      - //var/run/docker.sock:/var/run/docker.sock
+    command: ["-conf", "/etc/selenoid/browser.json", "-container-network", "selenoid"]
+    networks:
+      - selenoid
+
+  tests:
+    build: .
+    environment:
+      SELENOID_URI: http://selenoid:4444/wd/hub
+    volumes:
+      - ./allure-results:/app/allure-results
+    depends_on:
+      - selenoid
+    command: ["pytest", "-v"]
+    networks:
+      - selenoid
+
+networks:
+  selenoid:
+    name: selenoid
